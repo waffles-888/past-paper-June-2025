@@ -1,0 +1,83 @@
+import random
+
+# Values given in the brief, kept at the top so they are easy to change
+min_age = 6
+max_age = 10
+min_number = 1
+max_number = 10
+num_questions = 5
+
+# Ask for the pupil's name, it cannot be left blank
+while True:
+    name = input("Please enter your name: ").strip()
+    if name == "":
+        print("Name cannot be left blank")
+        continue
+    break
+
+# Ask for the pupil's age, it has to be a whole number between 6 - 10
+while True:
+    age = input("Please enter your age (6 - 10): ").strip()
+    # isdigit() is checked first so typing text does not crash the program
+    if not age.isdigit():
+        print("Please enter an age between 6 - 10")
+        continue
+    age = int(age)
+    if age < min_age or age > max_age:
+        print("Please enter an age between 6 - 10")
+        continue
+    break
+
+# Ask which type of test the pupil wants, upper() means a or s also works
+while True:
+    test_type = input("Would you like an addition or subtraction test? (A/S): ")
+    test_type = test_type.strip().upper()
+    if test_type == "A" or test_type == "S":
+        break
+    print("Please enter A for addition or S for subtraction")
+
+# Keeps a total of how many questions the pupil gets right
+correct = 0
+
+# Ask the five questions
+for i in range(num_questions):
+    # Pick two random numbers between 1 - 10
+    num1 = random.randint(min_number, max_number)
+    num2 = random.randint(min_number, max_number)
+
+    if test_type == "A":
+        symbol = "+"
+        answer = num1 + num2
+    else:
+        symbol = "-"
+        # If the second number is bigger they are swapped,
+        # this makes sure the answer is never a negative number
+        if num2 > num1:
+            temp = num1
+            num1 = num2
+            num2 = temp
+        answer = num1 - num2
+
+    # Ask the question, i + 1 is used because Python counts from 0
+    question = "Question " + str(i + 1) + ": What is " + str(num1) + " " + symbol + " " + str(num2) + "? "
+    while True:
+        pupil_answer = input(question).strip()
+        # Only whole numbers are accepted as an answer
+        if not pupil_answer.isdigit():
+            print("Please enter a whole number")
+            continue
+        pupil_answer = int(pupil_answer)
+        break
+
+    # Check the answer and tell the pupil if they were correct or incorrect
+    if pupil_answer == answer:
+        print("Correct, well done!")
+        correct = correct + 1
+    else:
+        print("Incorrect, the answer was " + str(answer))
+
+# After the final question show the pupil's details and their score
+print()
+print("Name: " + name)
+print("Age: " + str(age))
+print("You got " + str(correct) + " out of " + str(num_questions) + " questions correct.")
